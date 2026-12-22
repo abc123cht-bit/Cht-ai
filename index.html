@@ -3,59 +3,59 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cht-ai</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHT AI</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  text-align: center;
-}
-
-header {
-  background: #202c45;
-  color: white;
-  padding: 25px;
-  font-size: 28px;
-}
-
-main {
-  padding: 50px 20px;
-}
-
-.box {
-  background: white;
-  padding: 30px;
-  border-radius: 15px;
-  max-width: 500px;
-  margin: auto;
-  box-shadow: 0 3px 15px #ddd;
-}
-
-button {
-  background: #176bdb;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 8px;
-  font-size: 17px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202c45}
+header{background:#202c45;color:white;padding:20px;text-align:center;font-size:23px;font-weight:bold}
+main{max-width:700px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:55px 0 35px}
+.welcome h2{font-size:25px}
+.welcome p{color:#65728a}
+#chat{min-height:250px;padding-bottom:100px}
+.message{padding:13px 16px;margin:12px 0;border-radius:14px;max-width:85%;line-height:1.6;white-space:pre-wrap}
+.user{background:#dce8ff;margin-left:auto}
+.bot{background:white;border:1px solid #e1e5ed}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;padding:14px;display:flex;gap:8px;max-width:700px;margin:auto}
+input{flex:1;min-width:0;padding:14px;border:1px solid #ccd3df;border-radius:12px;font-size:16px}
+button{background:#202c45;color:white;border:0;border-radius:12px;padding:0 20px;font-size:16px}
 </style>
 </head>
-
 <body>
-
-<header>Welcome to Cht-ai 🤖</header>
-
+<header>✦ CHT AI</header>
 <main>
-<div class="box">
-<h1>স্বাগতম Cht-ai-তে</h1>
-<p>তোমার AI সহকারী, সবসময় তোমার পাশে।</p>
-<button>Get Started</button>
+<div class="welcome" id="welcome">
+<h2>স্বাগতম CHT AI-তে!</h2>
+<p>আপনার স্মার্ট AI সহকারী। কী জানতে চান?</p>
 </div>
+<div id="chat"></div>
 </main>
-
+<footer>
+<input id="question" placeholder="এখানে প্রশ্ন লিখুন..." />
+<button onclick="sendMessage()">পাঠান</button>
+</footer>
+<script>
+function sendMessage(){
+const input=document.getElementById('question');
+const q=input.value.trim();
+if(!q)return;
+document.getElementById('welcome').style.display='none';
+const chat=document.getElementById('chat');
+const user=document.createElement('div');
+user.className='message user';
+user.textContent=q;
+chat.appendChild(user);
+const bot=document.createElement('div');
+bot.className='message bot';
+bot.textContent='আপনার প্রশ্ন গ্রহণ করা হয়েছে। আসল AI উত্তর পেতে সার্ভার সংযুক্ত করতে হবে।';
+chat.appendChild(bot);
+input.value='';
+window.scrollTo(0,document.body.scrollHeight);
+}
+document.getElementById('question').addEventListener('keydown',function(e){
+if(e.key==='Enter')sendMessage();
+});
+</script>
 </body>
 </html>
